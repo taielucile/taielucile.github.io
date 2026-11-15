@@ -1,4 +1,10 @@
 (() => {
+  const printButton = document.querySelector('.print-action');
+  if (printButton && typeof window.print === 'function') {
+    printButton.addEventListener('click', () => window.print());
+    printButton.hidden = false;
+  }
+
   const header = document.querySelector('.site-header');
   const button = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('#primary-nav');

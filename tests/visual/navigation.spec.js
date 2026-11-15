@@ -85,3 +85,25 @@ test('navigation remains available without JavaScript', async ({ browser, baseUR
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'CV', exact: true })).toBeVisible();
   await context.close();
 });
+
+test('contents and skip links move keyboard focus to visible destinations on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [path, link, target] of [
+    ['/publications.html', 'Public scholarship', '#public-scholarship'],
+    ['/cv.html', 'Education', '#cv-education']
+  ]) {
+    await page.goto(fresh(path));
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+    await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: link, exact: true }).focus();
+    await page.keyboard.press('Enter');
+    const section = page.locator(target);
+    await expect(section).toBeFocused();
+    const headingTop = await section.getByRole('heading', { level: 2 }).evaluate(el => el.getBoundingClientRect().top);
+    const headerBottom = await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().bottom);
+    expect(headingTop).toBeGreaterThanOrEqual(headerBottom);
+  }
+});
