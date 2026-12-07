@@ -64,7 +64,7 @@ test('desktop navigation and current research are readily available', async ({ p
   await summary.focus();
   await page.keyboard.press('Space');
   await expect(details).toHaveAttribute('open', '');
-  await expect(details).toContainText('would not, on its own, establish discrimination');
+  await expect(details).toContainText('cannot establish whether a particular identification was appropriate');
   await page.keyboard.press('Enter');
   await expect(details).not.toHaveAttribute('open', '');
   const contents = page.getByRole('navigation', { name: 'On this page' });
