@@ -8,10 +8,16 @@
   ];
   let question=0;
   const turn=desk.querySelector('.turn-page');turn.hidden=false;
-  turn.addEventListener('click',()=>{question=(question+1)%questions.length;desk.querySelector('.note-question').textContent=questions[question];});
-  const colors=['lilac','rose','sage'];let color=0;
-  const paper=desk.querySelector('[data-light]');paper.hidden=false;
-  paper.addEventListener('click',()=>{color=(color+1)%colors.length;desk.dataset.paper=colors[color];desk.querySelector('.paper-status').textContent=colors[color]+' paper';});
+  let turning;
+  turn.addEventListener('click',()=>{
+    question=(question+1)%questions.length;
+    desk.querySelector('.note-question').textContent=questions[question];
+    const notes=desk.querySelector('.fieldnotes');
+    notes.classList.remove('is-turning');
+    void notes.offsetWidth;
+    notes.classList.add('is-turning');
+    clearTimeout(turning);turning=setTimeout(()=>notes.classList.remove('is-turning'),380);
+  });
   const butterfly=desk.querySelector('.garden-butterfly');
   const motion=desk.querySelector('[data-motion]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');

@@ -19,9 +19,9 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(garden).not.toHaveAttribute('data-still', '');
     await garden.getByRole('button', { name: 'Pause motion' }).click();
     await expect(garden).toHaveAttribute('data-still', '');
-    await garden.getByRole('button', { name: 'Change the paper color' }).click();
+    await garden.getByRole('button', { name: 'Change site colors' }).click();
     await expect(garden).toHaveAttribute('data-paper', 'rose');
-    await garden.getByRole('button', { name: 'Change the paper color' }).click();
+    await garden.getByRole('button', { name: 'Change site colors' }).click();
     await expect(garden).toHaveAttribute('data-paper', 'sage');
     await garden.getByRole('link', { name: /research/i }).focus();
     await page.keyboard.press('Enter');

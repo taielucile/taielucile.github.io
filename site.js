@@ -5,6 +5,44 @@
     printButton.hidden = false;
   }
 
+  const palettes=['lilac','rose','sage'];
+  const paletteNames={'lilac':'Lilac & honey','rose':'Rose & ink','sage':'Sage & paper'};
+  const applyPalette=palette=>{
+    document.documentElement.dataset.palette=palette;
+    document.querySelectorAll('.desk-scene').forEach(desk=>{desk.dataset.paper=palette;});
+    document.querySelectorAll('.palette-label').forEach(label=>{label.textContent=paletteNames[palette];});
+    try{localStorage.setItem('taiel-palette',palette);}catch{}
+  };
+  const chosen=document.documentElement.dataset.palette;
+  applyPalette(palettes.includes(chosen)?chosen:'lilac');
+  document.querySelectorAll('[data-site-palette]').forEach(button=>{
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const current=document.documentElement.dataset.palette;
+      const next=palettes[(palettes.indexOf(current)+1)%palettes.length];
+      applyPalette(next);
+      document.querySelectorAll('.palette-status').forEach(status=>{status.textContent=paletteNames[next]+' colors selected.';});
+    });
+  });
+
+  document.querySelectorAll('.bookshelf').forEach(shelf=>{
+    const title=shelf.querySelector('.book-note h3');
+    const description=shelf.querySelector('.book-note p');
+    const link=shelf.querySelector('.book-note a');
+    const status=shelf.querySelector('.book-status');
+    shelf.querySelectorAll('[data-book]').forEach(button=>{
+      button.disabled=false;
+      button.addEventListener('click',()=>{
+        shelf.querySelectorAll('[data-book]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        title.textContent=button.dataset.book;
+        description.textContent=button.dataset.description;
+        link.href=button.dataset.url;
+        link.setAttribute('aria-label','Publisher details for '+button.dataset.book);
+        status.textContent='Showing '+button.dataset.book+'.';
+      });
+    });
+  });
+
   // One tab behavior for the home notes and the methods notebook.
   document.querySelectorAll('[data-notebook]').forEach(widget => {
     const tabs=[...widget.querySelectorAll('[role="tab"]')];
