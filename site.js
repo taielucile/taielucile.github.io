@@ -5,6 +5,110 @@
     printButton.hidden = false;
   }
 
+  // One tab behavior for the home notes and the methods notebook.
+  document.querySelectorAll('[data-notebook]').forEach(widget => {
+    const tabs=[...widget.querySelectorAll('[role="tab"]')];
+    const panels=[...widget.querySelectorAll('[role="tabpanel"]')];
+    if(!tabs.length)return;
+    const activate=(tab,focus=false)=>{
+      tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});
+      panels.forEach(panel=>{panel.hidden=panel.id!==tab.getAttribute('aria-controls');});
+      widget.dataset.note=tab.dataset.page;
+      if(focus)tab.focus();
+    };
+    widget.querySelector('[role="tablist"]').hidden=false;
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>activate(tab));
+      tab.addEventListener('keydown',event=>{
+        let next=index;
+        if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+        else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+        else if(event.key==='Home')next=0;
+        else if(event.key==='End')next=tabs.length-1;
+        else return;
+        event.preventDefault();activate(tabs[next],true);
+      });
+    });
+    activate(tabs.find(tab=>tab.getAttribute('aria-selected')==='true')||tabs[0]);
+  });
+
+  document.querySelectorAll('[data-category-toggle]').forEach(button=>{
+    const widget=button.closest('.reporting-notebook');
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const combined=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(combined));
+      button.textContent=combined?'Keep them separate':'Combine the categories';
+      widget.querySelector('.separate-categories').hidden=combined;
+      widget.querySelector('.combined-categories').hidden=!combined;
+      widget.querySelector('.classification-explanation').textContent=combined
+        ? 'A combined count no longer shows how the two categories differ.'
+        : 'Separate counts let us compare the two categories.';
+    });
+  });
+
+  document.querySelectorAll('[data-copy-citation]').forEach(button=>{
+    const area=button.closest('.citation-tools');
+    const text=area.querySelector('.citation-text p');
+    const feedback=area.querySelector('.citation-feedback');
+    let timer;
+    button.hidden=false;
+    button.addEventListener('click',async()=>{
+      clearTimeout(timer);
+      try{
+        await navigator.clipboard.writeText(text.textContent.trim());
+        button.textContent='Copied';feedback.textContent='Citation copied.';
+      }catch{
+        area.querySelector('details').open=true;
+        text.focus();
+        const range=document.createRange();range.selectNodeContents(text);
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        feedback.textContent='Select and copy the citation below.';
+      }
+      timer=setTimeout(()=>{button.textContent='Copy citation';},2400);
+    });
+  });
+
+  document.querySelectorAll('.portrait-switch').forEach(controls=>{
+    const figure=controls.closest('figure');
+    const image=figure.querySelector('img');
+    controls.hidden=false;
+    controls.querySelectorAll('[data-portrait]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        image.src=button.dataset.portrait;image.alt=button.dataset.alt;
+        const caption=figure.querySelector('figcaption');
+        caption.textContent=button.dataset.caption;caption.hidden=!button.dataset.caption;
+        controls.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      });
+    });
+  });
+
+  const years=document.querySelector('.news-filters');
+  if(years){
+    years.hidden=false;
+    const items=[...document.querySelectorAll('.news-item')];
+    years.querySelectorAll('[data-news-year]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const year=button.dataset.newsYear;
+        years.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        items.forEach(item=>{item.hidden=year!=='all'&&!item.querySelector('time').dateTime.startsWith(year);});
+        years.querySelector('.news-feedback').textContent=year==='all'?'Showing all updates.':'Showing '+year+' updates.';
+      });
+    });
+  }
+
+  const detail=document.querySelector('[data-cv-detail]');
+  if(detail){
+    const cv=document.querySelector('.cv-document');
+    detail.hidden=false;
+    detail.addEventListener('click',()=>{
+      const visible=detail.getAttribute('aria-pressed')!=='true';
+      detail.setAttribute('aria-pressed',String(visible));
+      detail.textContent=visible?'Hide role details':'Show role details';
+      cv.toggleAttribute('data-summary',!visible);
+    });
+  }
+
   document.querySelectorAll('.cat-pet').forEach(cat => {
     let timeout;
     cat.disabled = false;

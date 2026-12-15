@@ -1,28 +1,6 @@
 (() => {
   const desk=document.querySelector('.desk-scene');
   if(!desk)return;
-  const tabs=[...desk.querySelectorAll('[role="tab"]')];
-  const panels=[...desk.querySelectorAll('[role="tabpanel"]')];
-  const notebook=desk.querySelector('.fieldnotes');
-  const activate=(tab,focus=false)=>{
-    tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;});
-    panels.forEach(panel=>{panel.hidden=panel.id!==tab.getAttribute('aria-controls');});
-    notebook.dataset.note=tab.id.slice(4);
-    if(focus)tab.focus();
-  };
-  desk.querySelector('.note-tabs').hidden=false;
-  tabs.forEach((tab,i)=>{
-    tab.addEventListener('click',()=>activate(tab));
-    tab.addEventListener('keydown',event=>{
-      let index=i;
-      if(event.key==='ArrowRight')index=(i+1)%tabs.length;
-      else if(event.key==='ArrowLeft')index=(i-1+tabs.length)%tabs.length;
-      else if(event.key==='Home')index=0;
-      else if(event.key==='End')index=tabs.length-1;
-      else return;
-      event.preventDefault();activate(tabs[index],true);
-    });
-  });
   const questions=[
     'What changes when speech and language impairment are counted separately?',
     'How much do statewide patterns vary across Florida’s school districts?',

@@ -408,6 +408,48 @@ body>footer{align-items:start;flex-direction:column;justify-content:center;gap:1
 html{scroll-behavior:auto}
 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+/* Shared notebook controls, with the same colors and target sizes on every page. */
+.notebook-widget{padding:24px;margin:28px 0;max-width:100%;min-width:0;background:#faf0d9;border:1px solid #b5aa92;box-shadow:3px 3px 0 #daccc3}
+.notebook-widget h3{font:400 24px/1.3 var(--serif);margin:0 0 18px;color:var(--ink)}
+.book-tabs{display:flex;flex-wrap:wrap;align-items:end;gap:6px}
+.book-tabs button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 14px;background:#fff9eb;border:1px solid #a69a82;border-radius:6px 6px 0 0;font:500 14px/1.4 var(--sans);color:var(--ink)}
+.book-tabs button:hover{background:#f5e0e5;border-color:#88795e}
+.book-tabs button[aria-selected="true"],.book-tabs button[aria-pressed="true"]{background:#e4dced;border-color:#7c6d8b;color:#493b57}
+.notebook-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #ad936c;border-radius:5px;background:#f2d58d;font:500 14px/1.5 var(--sans);color:var(--ink);text-decoration:none}
+.notebook-action:hover{background:#eccc83;border-color:#8c6945}
+.classification-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.classification-card{display:flex;align-items:center;justify-content:center;min-height:82px;padding:16px;background:#fffaf0;border:1px solid #b5aa92;font:20px/1.4 var(--serif);text-align:center}
+.classification-card:first-child{background:#e5ebdb}.classification-card:last-child{background:#ebe2f3}
+.combined-categories{grid-template-columns:1fr}.combined-categories .classification-card{background:#f5e0e5}
+.classification-explanation{font:15px/1.65 var(--sans);margin-bottom:16px;min-height:3.3em}
+.citation-tools{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 20px;margin-top:12px}
+.citation-text{font-size:15px;max-width:68ch}
+.citation-text summary{min-height:44px;padding:10px 0;cursor:pointer}
+.citation-text[open]{flex-basis:100%}
+.citation-text p{padding:16px 20px;background:#ebe2f3;line-height:1.7}
+.portrait-switch{gap:4px;margin-top:10px}
+.portrait-switch button{font-size:12px;padding:7px 9px;flex:1 1 44px}
+.workflow-feature.notebook-widget{padding:28px;max-width:68ch;margin:28px 0 40px}
+.workflow-feature>h2{margin-bottom:20px}
+.workflow-page{min-height:116px;padding:24px 0 0}
+.workflow-page p{margin:0}
+.workflow-feature[data-note="checks"]{background:#e5ebdb}
+.workflow-feature[data-note="analysis"]{background:#ebe2f3}
+.workflow-feature[data-note="output"]{background:#f5e0e5}
+.chapter-tools{padding:24px 0 8px}
+.cv-document[data-summary] .cv-position ul{display:none}
+@media(max-width:760px){
+.notebook-widget{padding:20px;margin:24px 0}
+.classification-cards{gap:10px}.classification-card{font-size:17px;padding:12px;min-height:88px}
+.classification-explanation{font-size:14px;min-height:4.95em}
+.notebook-widget h3{font-size:23px}
+.workflow-feature.notebook-widget{padding:22px;margin:24px 0 32px}
+.workflow-feature .book-tabs{gap:4px}.workflow-feature .book-tabs button{font-size:12px;padding:8px 10px}
+.workflow-page{min-height:158px;padding-top:20px}
+.book-tabs.portrait-switch button{font-size:10px;padding:6px 4px}
+.citation-text p{padding:14px 16px}
+}
+
 /* About: one shared grid for the introduction, portrait, education, and biography. */
 .about-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:64px;row-gap:32px;align-items:start;padding:64px 0 56px}
 .about-intro{grid-column:1;grid-row:1;min-width:0;padding:0;background:var(--chapter);box-shadow:0 0 0 100vmax var(--chapter);clip-path:inset(-64px -100vmax -16px)}
@@ -502,6 +544,7 @@ html{scroll-behavior:auto}
 .cv-document p,.cv-document li{font-size:16px}
 }
 @media print{
+.cv-document[data-summary] .cv-position ul{display:block!important}
 .pagehead,.about-intro{background:#fff!important;box-shadow:none!important;clip-path:none!important}
 body.cv-page>main{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
 body.cv-page>header,body.cv-page>footer,.cv-head .actions,.cv-index{display:none!important}
