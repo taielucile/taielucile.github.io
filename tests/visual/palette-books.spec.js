@@ -2,6 +2,9 @@ const {test,expect}=require('@playwright/test');
 
 test('a selected palette follows visitors across the whole site',async({page})=>{
   await page.goto('/');
+  await expect(page.locator('body')).toHaveCSS('background-color','rgb(251, 247, 239)');
+  await expect(page.locator('body')).toHaveCSS('color','rgb(61, 53, 64)');
+  await expect(page.locator('.desk-scene')).toHaveCSS('background-color','rgb(228, 220, 237)');
   await page.locator('.desk-scene').getByRole('button',{name:'Change site colors'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-palette','rose');
   const wash=await page.locator('.desk-scene').evaluate(el=>getComputedStyle(el).backgroundColor);
