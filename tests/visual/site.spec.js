@@ -9,7 +9,8 @@ const pages = [
   ['methods', '/methods.html'],
   ['news', '/news.html'],
   ['about', '/about.html'],
-  ['cv', '/cv.html']
+  ['cv', '/cv.html'],
+  ['not-found', '/404.html']
 ];
 
 const viewports = [
@@ -25,7 +26,8 @@ for (const [pageName, path] of pages) {
     test(`${pageName} @ ${widthName}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto(path + '?qa=' + encodeURIComponent(process.env.GITHUB_SHA || 'local'), { waitUntil: 'networkidle' });
-      await expect(page.locator('link[rel="stylesheet"][href^="styles.css"]')).toHaveAttribute('href', expectedStylesheet);
+      const stylesheet = await page.locator('link[rel="stylesheet"][href*="styles.css"]').getAttribute('href');
+      expect(stylesheet.replace(/^\//, '')).toBe(expectedStylesheet);
       await page.evaluate(() => document.fonts && document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width + 1);
       expect(await page.locator('img').evaluateAll(images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src))).toEqual([]);
@@ -42,5 +44,6 @@ for (const [pageName, path] of pages) {
     });
   }
 }
+
 
 
