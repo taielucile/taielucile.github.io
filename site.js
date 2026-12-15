@@ -5,13 +5,13 @@
     printButton.hidden = false;
   }
 
-  const greeting = document.querySelector('.cat-greeting');
   document.querySelectorAll('.cat-pet').forEach(cat => {
     let timeout;
     cat.disabled = false;
     cat.addEventListener('click', () => {
       clearTimeout(timeout);
       cat.setAttribute('data-petted', '');
+      const greeting = cat.closest('.footer-cats,.desk-cats')?.querySelector('.cat-greeting');
       if (greeting) greeting.textContent = 'Hello from ' + cat.dataset.cat + '.';
       timeout = setTimeout(() => cat.removeAttribute('data-petted'), 2400);
     });
@@ -57,4 +57,5 @@
     setOpen(false);
   });
 })();
+
 

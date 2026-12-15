@@ -1,4 +1,10 @@
 :root{--paper:#fbf6ec;--ink:#2f3929;--muted:#606253;--accent:#853f2b;--plum:#3c4937;--sage:#f2e4d1;--honey:#e8c17d;--gold:#a3752b;--max:1120px;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--section:64px;--reading:68ch;--space-small:24px;--space-medium:32px;--space-large:48px}
+.research-page{--chapter:#f6edcf}
+.writing-page{--chapter:#ebe2f3}
+.about-page{--chapter:#f5e0e5}
+.methods-page{--chapter:#e5ebdb}
+.news-page{--chapter:#f6edcf}
+.cv-page{--chapter:#f1e9dc}
 *{box-sizing:border-box}
 ::selection{background:#e6c3ae;color:#293b32}
 html{background:var(--paper);scroll-behavior:smooth;scroll-padding-block-start:112px}
@@ -27,7 +33,7 @@ h3{font-size:23px;line-height:1.3}
 p{margin:0 0 1.15em}
 p:last-child{margin-bottom:0}
 main>section{padding:var(--section) 0}
-.pagehead{padding:64px 0 48px}
+.pagehead{padding:64px 0 48px;background:var(--chapter,#ebe2f3);box-shadow:0 0 0 100vmax var(--chapter,#ebe2f3);clip-path:inset(0 -100vmax)}
 .pagehead h1{margin-bottom:24px;color:var(--accent)}
 .pagehead .lede{max-width:62ch;color:var(--ink)}
 .lede{font-size:19px;line-height:1.65;color:var(--muted)}
@@ -404,7 +410,7 @@ html{scroll-behavior:auto}
 }
 /* About: one shared grid for the introduction, portrait, education, and biography. */
 .about-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:64px;row-gap:32px;align-items:start;padding:64px 0 56px}
-.about-intro{grid-column:1;grid-row:1;min-width:0;padding:0}
+.about-intro{grid-column:1;grid-row:1;min-width:0;padding:0;background:var(--chapter);box-shadow:0 0 0 100vmax var(--chapter);clip-path:inset(-64px -100vmax -16px)}
 .about-intro h1{margin:0;color:var(--accent);font-size:clamp(42px,4.5vw,62px);line-height:1.15}
 .about-name{margin:0 0 20px}
 .about-name .pronouns{margin:10px 0 0}
@@ -496,6 +502,7 @@ html{scroll-behavior:auto}
 .cv-document p,.cv-document li{font-size:16px}
 }
 @media print{
+.pagehead,.about-intro{background:#fff!important;box-shadow:none!important;clip-path:none!important}
 body.cv-page>main{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
 body.cv-page>header,body.cv-page>footer,.cv-head .actions,.cv-index{display:none!important}
 .cv-page,.cv-page main,.cv-document,.cv-document *{color:#000!important;background:#fff!important;font-family:Arial,Helvetica,sans-serif!important}
