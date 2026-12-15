@@ -11,6 +11,12 @@ for (const width of [320, 390, 768, 1440]) {
     const profile = await page.locator('.about-profile').boundingBox();
     const photo = await page.locator('.about-headshot').boundingBox();
     const education = await page.locator('.about-education').boundingBox();
+    expect(await page.locator('.about-headshot img').evaluate(el => {
+      const b=el.getBoundingClientRect();
+      const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height*.25);
+      return hit===el||el.contains(hit);
+    })).toBe(true);
+
     expect(Math.abs(intro.x - bio.x)).toBeLessThanOrEqual(1);
     if (width > 760) {
       expect(Math.abs(intro.y - profile.y)).toBeLessThanOrEqual(1);
@@ -27,3 +33,4 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator('.about-education')).toContainText('Africana Studies');
   });
 }
+
