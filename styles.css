@@ -47,9 +47,7 @@ body>footer{display:flex;justify-content:space-between;align-items:center;gap:24
 footer a{color:inherit}
 /* Visitor paths and homepage composition */
 .site-header{position:sticky;top:0;z-index:20;width:100%;padding-inline:max(32px,calc((100% - var(--max))/2));background:var(--paper);isolation:isolate}
-/* A still canopy connects the reading pages to the courtyard. */
 .reading-page{position:relative;isolation:isolate}
-.reading-canopy{position:absolute;z-index:-1;top:88px;left:0;width:100%;height:340px;pointer-events:none;background:url("assets/images/courtyard.webp") center 32%/cover no-repeat;opacity:.72;mask-image:linear-gradient(#0000 0%,#000b 8%,#0000 100%)}
 .reading-page main{position:relative}
 .reading-page main>section:not(.pagehead){scroll-margin-block-start:16px}
 .reading-page .pagehead,.reading-page .about-layout{position:relative}
@@ -109,8 +107,7 @@ cite{font-style:normal}
 
 
 
-.site-footer{position:relative;isolation:isolate;width:100%;font-family:var(--sans);border-top:1px solid #dcd6c7;display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(270px,1.4fr);gap:32px;padding:32px max(32px,calc((100% - var(--max))/2)) 40px}
-.site-footer::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url("assets/images/courtyard.webp") center 70%/cover no-repeat;opacity:.25;mask-image:linear-gradient(transparent,#000)}
+.site-footer{position:relative;isolation:isolate;width:100%;background:#f6eddf;font-family:var(--sans);border-top:1px solid #dcd6c7;display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(270px,1.4fr);gap:32px;padding:32px max(32px,calc((100% - var(--max))/2)) 40px}
 .site-footer .footer-name{display:inline-flex;align-items:center;gap:10px}
 /* Small companions at the garden's edge. Interactions are optional. */
 .footer-cats{display:flex;align-items:end;justify-content:center;gap:4px;padding:0;margin:0}
@@ -308,7 +305,6 @@ h1{font-size:39px;line-height:1.1;max-width:none}
 h2{font-size:30px;line-height:1.18}
 h3{font-size:22px}
 .pagehead{padding:40px 0 36px}
-.reading-canopy{top:76px;height:270px;background-image:url("assets/images/courtyard-mobile.webp");background-position:center top;background-size:100% auto;opacity:.45}
 .pagehead h1{margin-bottom:20px}
 .lede{font-size:17px;line-height:1.65}
 .subtitle,.project-subline{font-size:15px}
@@ -500,7 +496,6 @@ html{scroll-behavior:auto}
 .cv-document p,.cv-document li{font-size:16px}
 }
 @media print{
-.reading-canopy,.site-footer::before{display:none!important}
 body.cv-page>main{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
 body.cv-page>header,body.cv-page>footer,.cv-head .actions,.cv-index{display:none!important}
 .cv-page,.cv-page main,.cv-document,.cv-document *{color:#000!important;background:#fff!important;font-family:Arial,Helvetica,sans-serif!important}
@@ -537,4 +532,5 @@ section[tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:760px){html{scroll-padding-block-start:92px}}
 .cv-index{margin-bottom:16px}
 .writing-page .section-index{margin-top:18px}
+
 

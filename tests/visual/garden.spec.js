@@ -23,7 +23,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(garden).toHaveAttribute('data-evening', '');
     await garden.getByRole('button', { name: 'Afternoon light' }).click();
     await expect(garden).not.toHaveAttribute('data-evening', '');
-    await garden.getByRole('link', { name: /Research/ }).focus();
+    await garden.getByRole('link', { name: /research/i }).focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#selected-research$/);
     await expect(page.locator('#selected-research')).toBeFocused();
@@ -38,8 +38,8 @@ test('courtyard stays useful without JavaScript', async ({ browser, baseURL }) =
   const garden = page.locator('.garden');
   await expect(garden.getByRole('link', { name: /About me/ })).toBeVisible();
   await expect(garden.getByRole('button')).toHaveCount(0);
-  await garden.getByRole('link', { name: 'Come on in' }).click();
-  await expect(page).toHaveURL(/#introduction$/);
+  await garden.getByRole('link', { name: /About me/ }).click();
+  await expect(page).toHaveURL(/about[.]html$/);
   await context.close();
 });
 
@@ -53,3 +53,4 @@ test('animation stops when the scene leaves the viewport', async ({ page }) => {
   await page.waitForTimeout(300);
   expect(await page.locator('.garden-butterfly').getAttribute('style')).toBe(before);
 });
+
