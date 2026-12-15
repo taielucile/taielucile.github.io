@@ -5,6 +5,18 @@
     printButton.hidden = false;
   }
 
+  const greeting = document.querySelector('.cat-greeting');
+  document.querySelectorAll('.cat-pet').forEach(cat => {
+    let timeout;
+    cat.disabled = false;
+    cat.addEventListener('click', () => {
+      clearTimeout(timeout);
+      cat.setAttribute('data-petted', '');
+      if (greeting) greeting.textContent = 'Hello from ' + cat.dataset.cat + '.';
+      timeout = setTimeout(() => cat.removeAttribute('data-petted'), 2400);
+    });
+  });
+
   const header = document.querySelector('.site-header');
   const button = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('#primary-nav');
@@ -45,3 +57,4 @@
     setOpen(false);
   });
 })();
+
